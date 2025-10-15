@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alphabet System - Intermediate</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+    }
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .controls input {
+      padding: 8px;
+      width: 200px;
+      margin-right: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    .controls button {
+      padding: 8px 12px;
+      margin: 4px;
+      border: none;
+      border-radius: 4px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    .controls button:hover {
+      background-color: #0056b3;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .letter-card {
+      background: #fff;
+      padding: 12px;
+      margin: 6px;
+      width: 100px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .vowel {
+      border-left: 5px solid #d63384;
+    }
+    .consonant {
+      border-left: 5px solid #007bff;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Alphabet Letters - Interactive System</h1>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search letter...">
+    <button onclick="filterType('all')">Show All</button>
+    <button onclick="filterType('vowel')">Only Vowels</button>
+    <button onclick="filterType('consonant')">Only Consonants</button>
+  </div>
+
+  <div id="letterGrid" class="grid"></div>
+
+  <script>
+    const vowels = ['A', 'E', 'I', 'O', 'U'];
+    const letterGrid = document.getElementById("letterGrid");
+
+    function generateLetters() {
+      for (let i = 65; i <= 90; i++) {
+        const upper = String.fromCharCode(i);
+        const lower = String.fromCharCode(i + 32);
+        const position = i - 64;
+        addLetterCard(upper, position);
+        addLetterCard(lower, position);
+      }
+    }
+
+    function addLetterCard(letter, position) {
+      const isVowel = vowels.includes(letter.toUpperCase());
+      const type = isVowel ? "vowel" : "consonant";
+
+      const card = document.createElement("div");
+      card.className = `letter-card ${type}`;
+      card.setAttribute("data-type", type);
+      card.innerHTML = `
+        <h2>${letter}</h2>
+        <p>${type.toUpperCase()}</p>
+        <small>Position: ${position}</small>
+      `;
+      letterGrid.appendChild(card);
+    }
+
+    function filterType(type) {
+      const cards = document.querySelectorAll(".letter-card");
+      cards.forEach(card => {
+        const cardType = card.getAttribute("data-type");
+        card.classList.remove("hidden");
+        if (type !== 'all' && cardType !== type) {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", function () {
+      const query = this.value.toLowerCase();
+      const cards = document.querySelectorAll(".letter-card");
+      cards.forEach(card => {
+        const letter = card.querySelector("h2").textContent.toLowerCase();
+        card.classList.toggle("hidden", !letter.includes(query));
+      });
+    });
+
+    generateLetters();
+  </script>
+
+</body>
+</html>
